@@ -1,13 +1,15 @@
 import { IInputs, IOutputs } from "./generated/ManifestTypes";
 import * as React from "react";
-import { AttributeCollectionSelectorComponent, IAttributeCollectionSelectorProps } from "./AttributeCollectionSelectorComponent";
+import { ProcessingTimeAdjusterComponent, IProcessingTimeAdjusterProps } from "./ProcessingTimeAdjusterComponent";
 
-export class AttributeCollectionSelector implements ComponentFramework.ReactControl<IInputs, IOutputs> {
+export class ProcessingTimeAdjuster implements ComponentFramework.ReactControl<IInputs, IOutputs> {
     private notifyOutputChanged: () => void;
     private context: ComponentFramework.Context<IInputs>;
-    private selectedAttributes: string[];
+    private currentValue: number;
 
-    constructor() {}
+    constructor() {
+        this.currentValue = 0;
+    }
 
     public init(
         context: ComponentFramework.Context<IInputs>,
@@ -16,25 +18,32 @@ export class AttributeCollectionSelector implements ComponentFramework.ReactCont
     ): void {
         this.notifyOutputChanged = notifyOutputChanged;
         this.context = context;
-        this.selectedAttributes = this.parseAttributeString(context.parameters.Attribute.raw || "");
+        this.currentValue = context.parameters.ProcessingTime.raw ?? 0;
     }
 
     public updateView(context: ComponentFramework.Context<IInputs>): React.ReactElement {
         this.context = context;
-        
-        const props: IAttributeCollectionSelectorProps = {
-            selectedAttributes: this.parseAttributeString(context.parameters.Attribute.raw || ""),
-            entityName: context.parameters.EntityName.raw || "",
+        const isEditable = context.parameters.IsEditable?.raw !== false;
+        const allowDirectEdit = context.parameters.AllowDirectEdit?.raw === true;
+        const showLabel = context.parameters.ShowLabel?.raw !== false;
+        const fieldLabel = context.parameters.FieldLabel?.raw || "Processing Time";
+
+        const props: IProcessingTimeAdjusterProps = {
+            value: context.parameters.ProcessingTime.raw ?? 0,
             disabled: context.mode.isControlDisabled,
+            isEditable: isEditable,
+            allowDirectEdit: allowDirectEdit,
+            showLabel: showLabel,
+            fieldLabel: fieldLabel,
             onChange: this.onChange.bind(this)
         };
 
-        return React.createElement(AttributeCollectionSelectorComponent, props);
+        return React.createElement(ProcessingTimeAdjusterComponent, props);
     }
 
     public getOutputs(): IOutputs {
         return {
-            Attribute: this.selectedAttributes.join(";")
+            ProcessingTime: this.currentValue
         };
     }
 
@@ -42,12 +51,8 @@ export class AttributeCollectionSelector implements ComponentFramework.ReactCont
         // Cleanup if needed
     }
 
-    private onChange(selectedAttributes: string[]): void {
-        this.selectedAttributes = selectedAttributes;
+    private onChange(newValue: number): void {
+        this.currentValue = newValue;
         this.notifyOutputChanged();
-    }
-
-    private parseAttributeString(attributeString: string): string[] {
-        return attributeString ? attributeString.split(";").filter(a => a.trim()) : [];
     }
 }

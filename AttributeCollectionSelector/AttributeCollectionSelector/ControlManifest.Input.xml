@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <manifest>
-  <control namespace="mdt" constructor="AttributeCollectionSelector" version="1.0.5" display-name-key="Attribute Collection Selector" description-key="A dropdown that allows the selection of multiple entity attributes" control-type="virtual">
-    <property name="Attribute" display-name-key="Attribute" description-key="Selected Attributes" of-type-group="TextTypes" usage="bound" required="true" />
+  <control namespace="mdt" constructor="ProcessingTimeAdjuster" version="1.1.0" display-name-key="Processing Time Adjuster" description-key="A custom input control with increment/decrement buttons (+1, +0.5, -0.5, -1) for a decimal field" control-type="virtual">
+    <property name="ProcessingTime" display-name-key="Processing Time" description-key="The decimal value representing processing time" of-type="Decimal" usage="bound" required="true" />
 
-    <property name="EntityName" display-name-key="Entity Name" description-key="The logical name of the Entity we are selecting the attributes of." of-type="SingleLine.Text" usage="input" required="true" />  
-    
-<type-group name="TextTypes">
-       <type>SingleLine.Text</type>
-       <type>Multiple</type>
-       <type>SingleLine.TextArea</type>
-</type-group>
+    <property name="FieldLabel" display-name-key="Field Label" description-key="The label text displayed on the left side of the control" of-type="SingleLine.Text" usage="input" required="false" />
+
+    <property name="IsEditable" display-name-key="Is Editable" description-key="Controls whether the buttons are enabled for editing" of-type="TwoOptions" usage="input" required="false" />
+
+    <property name="AllowDirectEdit" display-name-key="Allow Direct Edit" description-key="Controls whether the value can be typed in directly" of-type="TwoOptions" usage="input" required="false" />
+
+    <property name="ShowLabel" display-name-key="Show Label" description-key="Controls whether the field label is visible" of-type="TwoOptions" usage="input" required="false" />
 
     <resources>
       <code path="index.ts" order="1"/>
@@ -18,7 +18,6 @@
     </resources>
     <feature-usage>
       <uses-feature name="Utility" required="true" />
-      <uses-feature name="WebAPI" required="true" />
     </feature-usage>
   </control>
 </manifest>

@@ -1,7 +1,7 @@
 {
   "name": "pcf-project",
   "version": "1.0.0",
-  "description": "Project containing your PowerApps Component Framework (PCF) control.",
+  "description": "Processing Time Adjuster - PCF control with increment/decrement buttons for decimal fields.",
   "scripts": {
     "build": "pcf-scripts build",
     "clean": "pcf-scripts clean",
